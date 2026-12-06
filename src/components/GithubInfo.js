@@ -2,15 +2,23 @@ import React, { useState, useEffect } from 'react';
 
 const GithubInfo = () => {
   const [githubData, setGithubData] = useState(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const fetchGithubData = async () => {
       try {
-        const response = await fetch('https://api.github.com/repos/liebmann5/web_scraper');
+        const response = await fetch('https://api.github.com/repos/liebmann5/AA');
+        if (!response.ok) {
+          throw new Error(`HTTP error! GitHub API response: ${response.status}`);
+        }
         const data = await response.json();
+        if (!data || !data.owner || !data.owner.avatar_url) {
+          throw new Error('Invalid data structure/payload received from GitHub API');
+        }
         setGithubData(data);
       } catch (error) {
         console.error('Error fetching GitHub data:', error);
+        setFailed(true);
       }
     };
 

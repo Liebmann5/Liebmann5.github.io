@@ -6,7 +6,7 @@ const Footer = () => (
     <div className="container footer-whole">
       <div className="content footer-visible">
         <p>
-          Liebmann5 © 2024. All rights reserved.
+          Liebmann5 © 2026. All rights reserved.
         </p>
       </div>
     </div>

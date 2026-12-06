@@ -7,3 +7,9 @@ updates:
     directory: "/" # Location of package manifest
     schedule:
       interval: "weekly"
+
+  # Updates the deploy workflow's actions to current versions so they aren't silently retired like my previous codebase
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
