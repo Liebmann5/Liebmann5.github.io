@@ -50,8 +50,8 @@ jobs:
             exit 1
           fi
           echo "Using Chrome at $CHROME_PATH ($("$CHROME_PATH" --version))"
-          npm pkg set "react-snap.puppeteerExecutablePath=$CHROME_PATH"
-          npm pkg set 'react-snap.puppeteerArgs=["--no-sandbox","--disable-setuid-sandbox"]' --json
+          npm pkg set "reactSnap.puppeteerExecutablePath=$CHROME_PATH"
+          npm pkg set 'reactSnap.puppeteerArgs=["--no-sandbox","--disable-setuid-sandbox"]' --json
       - name: Build and render
         run: npm run predeploy
         env:

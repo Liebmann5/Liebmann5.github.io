@@ -25,6 +25,10 @@ const GithubInfo = () => {
     fetchGithubData();
   }, []);
 
+  if (failed) {
+    return null; // Return null to hide the component if the fetch fails
+  }
+
   if (!githubData) {
     return <div>Loading...</div>;
   }
