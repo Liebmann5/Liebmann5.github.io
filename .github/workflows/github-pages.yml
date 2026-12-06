@@ -44,7 +44,7 @@ jobs:
           PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
       - name: Point react-snap at the runner's Chrome
         run: |
-          CHROME_PATH="$(commmand -v google-chrome || true)"
+          CHROME_PATH="$(command -v google-chrome || true)"
           if [ -z "$CHROME_PATH" ]; then
             echo "::error::google-chrome was not found on the runner. react-snap may fail to run."
             exit 1
